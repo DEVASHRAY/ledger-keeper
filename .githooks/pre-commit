@@ -1,0 +1,24 @@
+#!/bin/sh
+# Runs automatically before every commit in this repository.
+# It scans only the changes about to be committed ("staged") for secrets.
+# If Gitleaks finds one, it exits with an error and Git cancels the commit.
+#
+# One-time setup on a new machine:
+#   brew install gitleaks
+#   git config core.hooksPath .githooks
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed, so the secret check cannot run."
+  echo "pre-commit: install it with 'brew install gitleaks', then commit again."
+  exit 1
+fi
+
+gitleaks git --pre-commit --staged --redact --no-banner --verbose
+status=$?
+
+if [ "$status" -ne 0 ]; then
+  echo ""
+  echo "pre-commit: commit blocked. Gitleaks found something that looks like a secret."
+  echo "pre-commit: remove it from the file, stage the file again, and retry."
+  exit 1
+fi

@@ -1,0 +1,52 @@
+# Files Git must never track. Anything matching a line below stays on this Mac
+# and never reaches GitHub. Lines starting with # are comments.
+
+# --- Secrets -----------------------------------------------------------------
+# Environment files hold passwords and keys.
+.env
+.env.*
+# ...except a harmless example file that shows which settings exist.
+!.env.example
+
+# Private keys and certificates.
+*.pem
+*.key
+*.p12
+*.jks
+
+# --- direnv ------------------------------------------------------------------
+# direnv's cache folder. (.envrc itself IS tracked: it holds no secrets.)
+.direnv/
+
+# --- Java and Gradle build output --------------------------------------------
+# Generated from source code; rebuilt any time.
+build/
+.gradle/
+out/
+*.class
+
+# --- Terraform ---------------------------------------------------------------
+# Downloaded plugins and working files.
+.terraform/
+# State files list everything in a cloud account, often including secrets.
+*.tfstate
+*.tfstate.*
+# Variable files may hold secret values.
+*.tfvars
+
+# --- Editors -----------------------------------------------------------------
+# Personal settings of IntelliJ IDEA and VS Code.
+.idea/
+*.iml
+.vscode/
+
+# --- macOS -------------------------------------------------------------------
+.DS_Store
+
+# --- Logs --------------------------------------------------------------------
+*.log
+logs/
+
+# --- Frontend (for the small frontend later) ---------------------------------
+node_modules/
+.next/
